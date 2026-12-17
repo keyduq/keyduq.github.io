@@ -1,9 +1,14 @@
 // Temáticas por fecha (según la fecha local del visitante):
-//   8 al 25 de diciembre → Navidad: nieve, gorro en el avatar y footer "Felices fiestas".
-//   1 de enero           → Año nuevo: fuegos artificiales y footer "Feliz año".
+//   Carnaval     → sábado a martes de carnaval (los 4 días antes del Miércoles de Ceniza):
+//                  confeti, gorro de fiesta y footer "Feliz carnaval".
+//   Semana Santa → Jueves Santo a Domingo de Resurrección: pétalos y footer "Felices Pascuas".
+//   8 al 25 dic  → Navidad: nieve, gorro de Santa y footer "Felices fiestas".
+//   1 de enero   → Año nuevo: fuegos artificiales y footer "Feliz año".
+// Carnaval y Semana Santa cambian cada año: se calculan a partir del Domingo de Pascua.
 // Para probar otra fecha: ?date=01/01/2027 (día/mes/año) o ?date=2027-01-01
 (function () {
   var d = document.documentElement;
+
   function make(y, mo, dd) {                       // null si la fecha no existe (p. ej. 31/02)
     var t = new Date(y, mo - 1, dd, 12);
     return t.getFullYear() === y && t.getMonth() === mo - 1 && t.getDate() === dd ? t : null;
@@ -16,16 +21,32 @@
     if (m) return make(+m[1], +m[2], +m[3]);
     return null;
   }
+  // Domingo de Pascua (calendario gregoriano, algoritmo de Meeus/Jones/Butcher)
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4,
+        f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+        h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+        l = (32 + 2 * e + 2 * i - h - k) % 7, mm = Math.floor((a + 11 * h + 22 * l) / 451),
+        month = Math.floor((h + l - 7 * mm + 114) / 31), day = ((h + l - 7 * mm + 114) % 31) + 1;
+    return Date.UTC(y, month - 1, day);
+  }
+
   var params = new URLSearchParams(location.search);
-  var forced = parse(params.get("date") || params.get("fecha"));
-  var now = forced || new Date();
-  var m = now.getMonth(), day = now.getDate();
-  var season = m === 11 && day >= 8 && day <= 25 ? "xmas" : m === 0 && day === 1 ? "newyear" : null;
+  var now = parse(params.get("date") || params.get("fecha")) || new Date();
+  var y = now.getFullYear(), m = now.getMonth(), day = now.getDate();
+  var fromEaster = Math.round((Date.UTC(y, m, day) - easter(y)) / 864e5);   // días respecto al Domingo de Pascua
+
+  var season =
+    m === 11 && day >= 8 && day <= 25 ? "xmas" :
+    m === 0 && day === 1 ? "newyear" :
+    fromEaster >= -50 && fromEaster <= -47 ? "carnival" :    // sábado a martes de carnaval
+    fromEaster >= -3 && fromEaster <= 0 ? "easter" :          // Jueves Santo a Domingo de Resurrección
+    null;
   if (!season) return;
 
   d.classList.add("season-" + season);
   var yr = document.getElementById("yr");
-  if (yr) yr.textContent = now.getFullYear();
+  if (yr) yr.textContent = y;
 
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return; // sin animaciones: se quedan el gorro y el footer
@@ -34,9 +55,9 @@
   canvas.className = "season-fx";
   canvas.setAttribute("aria-hidden", "true");
   document.body.appendChild(canvas);
-  var ctx = canvas.getContext("2d"), W = 0, H = 0, dpr = 1;
+  var ctx = canvas.getContext("2d"), W = 0, H = 0;
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -44,8 +65,28 @@
   resize(); addEventListener("resize", resize);
   function light() { return d.dataset.theme === "light"; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
-  var step = season === "xmas" ? snow() : fireworks();
+  var step = {
+    xmas: function () {
+      return fall(90, function (p) { p.r = rnd(1, 3.4); p.vy = rnd(.35, 1.1); p.a = rnd(.5, .95); },
+        function (p) { ctx.fillStyle = light() ? "#9fbcd9" : "#fff"; ctx.globalAlpha = p.a;
+                       ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 6.283); ctx.fill(); });
+    },
+    carnival: function () {
+      var colors = ["#f15bb5", "#fee440", "#00bbf9", "#00f5d4", "#9b5de5", "#ff7a00"];
+      return fall(80, function (p) { p.w = rnd(5, 9); p.h = rnd(3, 5); p.vy = rnd(1, 2.2); p.spin = rnd(-.12, .12); p.c = pick(colors); },
+        function (p) { ctx.fillStyle = p.c; ctx.scale(1, Math.cos(p.rot * 2)); ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); });
+    },
+    easter: function () {
+      var colors = ["#f8bbd0", "#e1bee7", "#fff3c4", "#c8e6c9", "#ffffff"];
+      return fall(34, function (p) { p.r = rnd(4, 7); p.vy = rnd(.4, .9); p.spin = rnd(-.03, .03); p.c = pick(colors); },
+        function (p) { ctx.fillStyle = p.c; ctx.globalAlpha = .85;
+                       ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.283); ctx.fill(); });
+    },
+    newyear: fireworks
+  }[season]();
+
   var last = performance.now();
   (function loop(t) {
     var dt = Math.min((t - last) / 16.67, 3); last = t;
@@ -53,22 +94,22 @@
     requestAnimationFrame(loop);
   })(last);
 
-  function snow() {
-    var flakes = [], n = Math.round(Math.min(90, W * H / 9000));
-    for (var i = 0; i < n; i++) flakes.push(newFlake(true));
-    function newFlake(anywhere) {
-      return { x: rnd(0, W), y: anywhere ? rnd(0, H) : -6, r: rnd(1, 3.4), vy: rnd(.35, 1.1), sway: rnd(0, 6.28), a: rnd(.5, .95) };
+  // Partículas que caen (nieve, confeti, pétalos)
+  function fall(max, init, draw) {
+    var parts = [], n = Math.round(Math.min(max, W * H / 9000));
+    function spawn(anywhere) {
+      var p = { x: rnd(0, W), y: anywhere ? rnd(0, H) : -10, sway: rnd(0, 6.28), rot: rnd(0, 6.28), spin: 0 };
+      init(p); return p;
     }
+    for (var i = 0; i < n; i++) parts.push(spawn(true));
     return function (dt) {
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = light() ? "#9fbcd9" : "#ffffff";
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.y += f.vy * dt; f.sway += .02 * dt; f.x += Math.sin(f.sway) * .35 * dt;
-        if (f.y > H + 6) flakes[i] = f = newFlake(false);
-        ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.y += p.vy * dt; p.sway += .02 * dt; p.x += Math.sin(p.sway) * .4 * dt; p.rot += p.spin * dt;
+        if (p.y > H + 10) parts[i] = p = spawn(false);
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); draw(p); ctx.restore();
       }
-      ctx.globalAlpha = 1;
     };
   }
 
