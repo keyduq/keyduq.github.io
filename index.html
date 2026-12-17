@@ -88,11 +88,12 @@
   })();
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="833e2eac-1eeb-4d8c-8959-10d5d17fe7e5" data-domains="keyduq.github.io"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/bg-hero.jpg" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* Space Grotesk (SIL OFL 1.1, assets/fonts/OFL.txt), fuente variable: un archivo para 400-700 */
+  @font-face { font-family:"Space Grotesk"; font-style:normal; font-weight:300 700; font-display:swap;
+               src:url(assets/fonts/space-grotesk-latin.woff2) format("woff2"); }
   :root { --bg:#0b0b0d; --ink:#f3f3f5; --shadow:none; color-scheme:dark; }
   [data-theme="light"] { --bg:#f4f1ea; --ink:#121212; --shadow:0 10px 30px rgba(40,30,10,.12); color-scheme:light; }
   * { box-sizing:border-box; margin:0; }
