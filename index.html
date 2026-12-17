@@ -4,16 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0d">
-<title>Keyvin Duque · @keyduq</title>
-<meta name="description" content="Keyvin Duque (@keyduq) · Amigo Secreto, Béisbol Venezuela y Béisbol Dominicana.">
+<title>Keyvin Duque (@keyduq) · Amigo Secreto y apps de béisbol</title>
+<meta name="description" content="Keyvin Duque (@keyduq): enlaces a Amigo Secreto y a las apps Béisbol Venezuela (LVBP) y Béisbol Dominicana (LIDOM) para iPhone y Android.">
+<link rel="canonical" href="https://keyduq.github.io/">
+<meta name="author" content="Keyvin Duque">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:type" content="website">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Keyvin Duque">
+<meta property="og:locale" content="es_VE">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://keyduq.github.io/">
-<meta property="og:title" content="Keyvin Duque · @keyduq">
+<meta property="og:title" content="Keyvin Duque (@keyduq)">
 <meta property="og:description" content="Amigo Secreto · Béisbol Venezuela · Béisbol Dominicana">
 <meta property="og:image" content="https://keyduq.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foto de Keyvin Duque sobre un río entre árboles">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keyvin Duque (@keyduq)">
+<meta name="twitter:description" content="Amigo Secreto · Béisbol Venezuela · Béisbol Dominicana">
+<meta name="twitter:image" content="https://keyduq.github.io/assets/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfilePage",
+ "url": "https://keyduq.github.io/",
+ "inLanguage": [
+  "es",
+  "en"
+ ],
+ "mainEntity": {
+  "@type": "Person",
+  "name": "Keyvin Duque",
+  "alternateName": "keyduq",
+  "url": "https://keyduq.github.io/",
+  "image": "https://keyduq.github.io/assets/me.jpg",
+  "sameAs": [
+   "https://github.com/keyduq"
+  ]
+ },
+ "hasPart": [
+  {
+   "@type": "WebApplication",
+   "name": "Amigo Secreto",
+   "url": "https://amigosecreto.app",
+   "applicationCategory": "LifestyleApplication",
+   "operatingSystem": "Web"
+  },
+  {
+   "@type": "MobileApplication",
+   "name": "Béisbol Venezuela",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "iOS, Android",
+   "sameAs": [
+    "https://apps.apple.com/app/id1591430352",
+    "https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela"
+   ]
+  },
+  {
+   "@type": "MobileApplication",
+   "name": "Béisbol Dominicana",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "iOS, Android",
+   "sameAs": [
+    "https://apps.apple.com/app/id1591972097",
+    "https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana"
+   ]
+  }
+ ]
+}
+</script>
 <script>
   // Antes de pintar: tema e idioma guardados, o los del dispositivo.
   // Tema: claro solo si el dispositivo reporta claro; si no lo puede saber, oscuro.
@@ -27,6 +88,9 @@
   })();
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="833e2eac-1eeb-4d8c-8959-10d5d17fe7e5" data-domains="keyduq.github.io"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/bg-hero.jpg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#0b0b0d; --ink:#f3f3f5; --shadow:none; color-scheme:dark; }
@@ -39,7 +103,7 @@
   .app:active, .app:hover { transform:scale(.985); }
 
   /* Header */
-  .hero { height:300px; padding:0; background:url(assets/bg.jpg) center bottom/cover; display:flex; align-items:flex-end; }
+  .hero { height:300px; padding:0; background:url(assets/bg-hero.jpg) center bottom/cover; display:flex; align-items:flex-end; }
   .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 40%,rgba(0,0,0,.8)); }
   .id { position:relative; display:flex; align-items:center; gap:14px; padding:20px; }
   .avatar { width:78px; height:78px; border-radius:50%; object-fit:cover; border:3px solid #fff; flex:none; }
@@ -61,7 +125,7 @@
   /* Apps */
   .app { display:flex; flex-direction:column; gap:12px; }
   .app img { width:58px; height:58px; border-radius:15px; background:#fff; }
-  .app h3 { font-size:1.2rem; } .app p { opacity:.82; font-size:.9rem; margin-top:3px; }
+  .app h2 { font-size:1.2rem; } .app p { opacity:.82; font-size:.9rem; margin-top:3px; }
   .amigo { background:linear-gradient(140deg,#2f6be0,#17337a); }
   .ve { background:linear-gradient(140deg,#13306a,#0a1a3a); }
   .do { background:linear-gradient(140deg,#b50d29,#5e0716); }
@@ -101,20 +165,20 @@
       </button>
       <a class="gh" href="https://github.com/keyduq" data-umami-event="github"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>GitHub</a>
     </div>
-    <div class="id"><span class="av"><img class="avatar" src="assets/me.jpg" alt="Keyvin Duque"><svg class="hat hat-xmas" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C14 18 30 4 50 8c-6 6-8 16-6 30z" fill="#d62828"/><path d="M50 8c4 2 6 6 5 10" stroke="#a4161a" stroke-width="2" fill="none"/><rect x="2" y="36" width="50" height="12" rx="6" fill="#fff"/><circle cx="56" cy="18" r="6.5" fill="#fff"/></svg></span><div><h1>Keyvin Duque</h1><div class="handle">@keyduq</div></div></div>
+    <div class="id"><span class="av"><img class="avatar" src="assets/me-160.jpg" width="78" height="78" alt="Keyvin Duque"><svg class="hat hat-xmas" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C14 18 30 4 50 8c-6 6-8 16-6 30z" fill="#d62828"/><path d="M50 8c4 2 6 6 5 10" stroke="#a4161a" stroke-width="2" fill="none"/><rect x="2" y="36" width="50" height="12" rx="6" fill="#fff"/><circle cx="56" cy="18" r="6.5" fill="#fff"/></svg></span><div><h1>Keyvin Duque</h1><div class="handle">@keyduq</div></div></div>
   </header>
 
   <article class="tile app amigo">
-    <img src="assets/amigo.png" alt=""><div><h3><a class="stretch" href="https://amigosecreto.app" data-i18n="amigoName" data-umami-event="amigo-secreto">Amigo Secreto</a></h3><p><span data-i18n="amigo">Organiza tu intercambio de regalos en segundos</span> · amigosecreto.app</p></div>
+    <img src="assets/amigo.png" width="58" height="58" alt="" decoding="async"><div><h2><a class="stretch" href="https://amigosecreto.app" data-i18n="amigoName" data-umami-event="amigo-secreto">Amigo Secreto</a></h2><p><span data-i18n="amigo">Organiza tu intercambio de regalos en segundos</span> · amigosecreto.app</p></div>
     <span class="arrow">↗</span>
   </article>
   <article class="tile app ve storeapp">
-    <img src="assets/ve.png" alt=""><div><h3><a class="stretch" data-umami-event="beisbol-venezuela" data-ios="https://apps.apple.com/app/id1591430352" data-android="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Béisbol Venezuela</a></h3><p data-i18n="ve">Resultados, calendario y estadísticas de la LVBP.</p></div>
+    <img src="assets/ve.png" width="58" height="58" alt="" decoding="async"><div><h2><a class="stretch" href="https://apps.apple.com/app/id1591430352" data-umami-event="beisbol-venezuela" data-ios="https://apps.apple.com/app/id1591430352" data-android="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Béisbol Venezuela</a></h2><p data-i18n="ve">Resultados, calendario y estadísticas de la LVBP.</p></div>
     <span class="pill" data-store-label></span>
     <div class="stores"><a class="chip" data-umami-event="beisbol-venezuela" data-umami-event-store="app-store" href="https://apps.apple.com/app/id1591430352">App Store</a><a class="chip" data-umami-event="beisbol-venezuela" data-umami-event-store="google-play" href="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Google Play</a></div>
   </article>
   <article class="tile app do storeapp">
-    <img src="assets/do.png" alt=""><div><h3><a class="stretch" data-umami-event="beisbol-dominicana" data-ios="https://apps.apple.com/app/id1591972097" data-android="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Béisbol Dominicana</a></h3><p data-i18n="do">Toda la pelota invernal de LIDOM en tu bolsillo.</p></div>
+    <img src="assets/do.png" width="58" height="58" alt="" decoding="async"><div><h2><a class="stretch" href="https://apps.apple.com/app/id1591972097" data-umami-event="beisbol-dominicana" data-ios="https://apps.apple.com/app/id1591972097" data-android="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Béisbol Dominicana</a></h2><p data-i18n="do">Toda la pelota invernal de LIDOM en tu bolsillo.</p></div>
     <span class="pill" data-store-label></span>
     <div class="stores"><a class="chip" data-umami-event="beisbol-dominicana" data-umami-event-store="app-store" href="https://apps.apple.com/app/id1591972097">App Store</a><a class="chip" data-umami-event="beisbol-dominicana" data-umami-event-store="google-play" href="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Google Play</a></div>
   </article>
