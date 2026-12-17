@@ -1,5 +1,8 @@
-# Keyduq website
+# keyduq.github.io
 
-My personal [website][keyduq]
+Página de enlaces de Keyvin Duque (@keyduq), publicada con GitHub Pages en https://keyduq.github.io/.
 
-[keyduq]: https://keyduq.github.io
+- `index.html`: la página (HTML y CSS estático, sin build).
+- `assets/links.js`: detecta iOS, Android o desktop y apunta las apps a App Store o Google Play.
+- Idioma (ES/EN) y tema (claro/oscuro) se toman del dispositivo; los toggles del header guardan la elección en `localStorage`.
+- `.nojekyll`: publica los archivos tal cual, sin pasar por Jekyll.
