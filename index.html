@@ -71,6 +71,16 @@
   .stores { display:none; gap:8px; margin-top:4px; flex-wrap:wrap; }
   .platform-desktop .stores { display:flex; }
   .platform-desktop .storeapp .stretch::after, .platform-desktop .storeapp .pill { display:none; }
+
+  /* Temáticas por fecha (assets/season.js) */
+  .season-fx { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; }
+  .av { position:relative; flex:none; }
+  .hat { display:none; position:absolute; width:58px; top:-30px; left:-14px; transform:rotate(-22deg); filter:drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+  .season-xmas .hat { display:block; }
+  .season-footer { display:none; margin:22px auto 0; text-align:center; font-size:1.1rem; font-weight:700; letter-spacing:-.01em; }
+  .season-footer span.txt { background:linear-gradient(90deg,#e63946,#f4a261,#2a9d8f); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .season-newyear .season-footer span.txt { background-image:linear-gradient(90deg,#f9c74f,#f8961e,#f94144,#9b5de5); }
+  .season-xmas .season-footer.xmas, .season-newyear .season-footer.ny { display:block; }
 </style>
 </head>
 <body>
@@ -86,7 +96,7 @@
       </button>
       <a class="gh" href="https://github.com/keyduq"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>GitHub</a>
     </div>
-    <div class="id"><img class="avatar" src="assets/me.jpg" alt="Keyvin Duque"><div><h1>Keyvin Duque</h1><div class="handle">@keyduq</div></div></div>
+    <div class="id"><span class="av"><img class="avatar" src="assets/me.jpg" alt="Keyvin Duque"><svg class="hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C14 18 30 4 50 8c-6 6-8 16-6 30z" fill="#d62828"/><path d="M50 8c4 2 6 6 5 10" stroke="#a4161a" stroke-width="2" fill="none"/><rect x="2" y="36" width="50" height="12" rx="6" fill="#fff"/><circle cx="56" cy="18" r="6.5" fill="#fff"/></svg></span><div><h1>Keyvin Duque</h1><div class="handle">@keyduq</div></div></div>
   </header>
 
   <article class="tile app amigo">
@@ -104,14 +114,16 @@
     <div class="stores"><a class="chip" href="https://apps.apple.com/app/id1591972097">App Store</a><a class="chip" href="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Google Play</a></div>
   </article>
 </div>
+<footer class="season-footer xmas">🎄 <span class="txt" data-i18n="xmas">¡Felices fiestas!</span> 🎄</footer>
+<footer class="season-footer ny">🎆 <span class="txt"><span data-i18n="ny">¡Feliz año</span> <span id="yr"></span>!</span> 🎆</footer>
 <script>
   (function () {
     var d = document.documentElement;
     var t = {
       es: { ve:"Resultados, calendario y estadísticas de la LVBP.", "do":"Toda la pelota invernal de LIDOM en tu bolsillo.",
-            amigoName:"Amigo Secreto", amigo:"Organiza tu intercambio de regalos en segundos", theme:"Cambiar tema claro/oscuro" },
+            amigoName:"Amigo Secreto", amigo:"Organiza tu intercambio de regalos en segundos", theme:"Cambiar tema claro/oscuro", xmas:"¡Felices fiestas!", ny:"¡Feliz año" },
       en: { ve:"Scores, schedule and stats from Venezuela's LVBP.", "do":"All of Dominican winter baseball (LIDOM) in your pocket.",
-            amigoName:"Secret Santa", amigo:"Organize your gift exchange in seconds", theme:"Toggle light/dark theme" }
+            amigoName:"Secret Santa", amigo:"Organize your gift exchange in seconds", theme:"Toggle light/dark theme", xmas:"Happy holidays!", ny:"Happy New Year" }
     };
     function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
@@ -136,5 +148,6 @@
   })();
 </script>
 <script src="assets/links.js"></script>
+<script src="assets/season.js"></script>
 </body>
 </html>
