@@ -1,11 +1,24 @@
 // Temáticas por fecha (según la fecha local del visitante):
 //   8 al 25 de diciembre → Navidad: nieve, gorro en el avatar y footer "Felices fiestas".
 //   1 de enero           → Año nuevo: fuegos artificiales y footer "Feliz año".
-// Para probar otra fecha: ?fecha=2026-12-24 o ?fecha=2027-01-01
+// Para probar otra fecha: ?date=01/01/2027 (día/mes/año) o ?date=2027-01-01
 (function () {
   var d = document.documentElement;
-  var q = new URLSearchParams(location.search).get("fecha");
-  var now = q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? new Date(q + "T12:00:00") : new Date();
+  function make(y, mo, dd) {                       // null si la fecha no existe (p. ej. 31/02)
+    var t = new Date(y, mo - 1, dd, 12);
+    return t.getFullYear() === y && t.getMonth() === mo - 1 && t.getDate() === dd ? t : null;
+  }
+  function parse(v) {
+    if (!v) return null;
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);                 // DD/MM/YYYY
+    if (m) return make(+m[3], +m[2], +m[1]);
+    m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v);                       // YYYY-MM-DD
+    if (m) return make(+m[1], +m[2], +m[3]);
+    return null;
+  }
+  var params = new URLSearchParams(location.search);
+  var forced = parse(params.get("date") || params.get("fecha"));
+  var now = forced || new Date();
   var m = now.getMonth(), day = now.getDate();
   var season = m === 11 && day >= 8 && day <= 25 ? "xmas" : m === 0 && day === 1 ? "newyear" : null;
   if (!season) return;
