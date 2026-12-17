@@ -11,8 +11,8 @@
   var labels = { ios: "App Store", android: "Google Play", desktop: "iOS · Android" };
 
   document.querySelectorAll("[data-ios][data-android]").forEach(function (a) {
-    if (platform === "ios") a.href = a.dataset.ios;
-    else if (platform === "android") a.href = a.dataset.android;
+    if (platform === "ios") { a.href = a.dataset.ios; a.setAttribute("data-umami-event-store", "app-store"); }
+    else if (platform === "android") { a.href = a.dataset.android; a.setAttribute("data-umami-event-store", "google-play"); }
     else a.removeAttribute("href"); // en desktop se usan los chips de cada tienda
   });
   document.querySelectorAll("[data-store-label]").forEach(function (el) {

@@ -7,3 +7,4 @@ Página de enlaces de Keyvin Duque (@keyduq), publicada con GitHub Pages en http
 - Idioma (ES/EN) y tema (claro/oscuro) se toman del dispositivo; los toggles del header guardan la elección en `localStorage`.
 - Temáticas por fecha (`assets/season.js`): carnaval (sábado a martes), Semana Santa (jueves a domingo), Navidad (8 al 25 de diciembre) y año nuevo (1 de enero). Carnaval y Semana Santa se calculan cada año a partir del Domingo de Pascua. Para probar otro día: `?date=01/01/2027` (día/mes/año).
 - `.nojekyll`: publica los archivos tal cual, sin pasar por Jekyll.
+- Estadísticas con [Umami Cloud](https://cloud.umami.is) (script de ~2 KB, sin cookies). Solo cuenta en `keyduq.github.io` (`data-domains`), así que las pruebas locales no ensucian los datos. Eventos de clic: `amigo-secreto`, `beisbol-venezuela`, `beisbol-dominicana` (con la propiedad `store`: `app-store` / `google-play`) y `github`.
