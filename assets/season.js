@@ -1,6 +1,6 @@
 // Temáticas por fecha (según la fecha local del visitante):
 //   Carnaval     → sábado a martes de carnaval (los 4 días antes del Miércoles de Ceniza):
-//                  confeti, gorro de fiesta y footer "Feliz carnaval".
+//                  confeti y footer "Feliz carnaval".
 //   Semana Santa → Jueves Santo a Domingo de Resurrección: pétalos y footer "Felices Pascuas".
 //   8 al 25 dic  → Navidad: nieve, gorro de Santa y footer "Felices fiestas".
 //   1 de enero   → Año nuevo: fuegos artificiales y footer "Feliz año".
