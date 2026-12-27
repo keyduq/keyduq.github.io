@@ -38,6 +38,8 @@
   "@type": "Person",
   "name": "Keyvin Duque",
   "alternateName": "keyduq",
+  "nationality": { "@type": "Country", "name": "Venezuela" },
+  "homeLocation": { "@type": "Country", "name": "Argentina" },
   "url": "https://keyduq.github.io/",
   "image": "https://keyduq.github.io/assets/me.jpg",
   "sameAs": [
@@ -141,6 +143,9 @@
   /* Temáticas por fecha (assets/season.js) */
   .season-fx { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; }
   .av { position:relative; flex:none; }
+  .badges { position:absolute; right:-6px; bottom:-2px; display:flex; }
+  .badges svg { width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.4); }
+  .badges svg + svg { margin-left:-10px; }
   .hat { display:none; position:absolute; width:58px; top:-30px; left:-14px; transform:rotate(-22deg); filter:drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
   .season-xmas .hat-xmas { display:block; }
   .season-footer { display:none; margin:22px auto 0; text-align:center; font-size:1.1rem; font-weight:700; letter-spacing:-.01em; }
@@ -166,7 +171,7 @@
       </button>
       <a class="gh" href="https://github.com/keyduq" data-umami-event="github"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>GitHub</a>
     </div>
-    <div class="id"><span class="av"><img class="avatar" src="assets/me-160.jpg" width="78" height="78" alt="Keyvin Duque"><svg class="hat hat-xmas" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C14 18 30 4 50 8c-6 6-8 16-6 30z" fill="#d62828"/><path d="M50 8c4 2 6 6 5 10" stroke="#a4161a" stroke-width="2" fill="none"/><rect x="2" y="36" width="50" height="12" rx="6" fill="#fff"/><circle cx="56" cy="18" r="6.5" fill="#fff"/></svg></span><div><h1>Keyvin Duque</h1><div class="handle">@keyduq</div></div></div>
+    <div class="id"><span class="av"><img class="avatar" src="assets/me-160.jpg" width="78" height="78" alt="Keyvin Duque"><span class="badges" role="img" data-i18n-label="origin" aria-label="Venezolano viviendo en Argentina" title="Venezolano viviendo en Argentina"><svg viewBox="3 0 12 12" preserveAspectRatio="xMidYMid slice"><rect width="18" height="4" fill="#FFCC00"/><rect y="4" width="18" height="4" fill="#00247D"/><rect y="8" width="18" height="4" fill="#CF142B"/><g fill="#fff"><circle cx="5.6" cy="7" r=".45"/><circle cx="6.6" cy="5.9" r=".45"/><circle cx="7.9" cy="5.2" r=".45"/><circle cx="9.3" cy="5" r=".45"/><circle cx="10.7" cy="5.2" r=".45"/><circle cx="12" cy="5.9" r=".45"/><circle cx="13" cy="7" r=".45"/></g></svg><svg viewBox="3 0 12 12" preserveAspectRatio="xMidYMid slice"><rect width="18" height="12" fill="#74ACDF"/><rect y="4" width="18" height="4" fill="#fff"/><circle cx="9" cy="6" r="1.4" fill="#F6B40E"/></svg></span><svg class="hat hat-xmas" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C14 18 30 4 50 8c-6 6-8 16-6 30z" fill="#d62828"/><path d="M50 8c4 2 6 6 5 10" stroke="#a4161a" stroke-width="2" fill="none"/><rect x="2" y="36" width="50" height="12" rx="6" fill="#fff"/><circle cx="56" cy="18" r="6.5" fill="#fff"/></svg></span><div><h1>Keyvin Duque</h1><div class="handle">@keyduq</div></div></div>
   </header>
 
   <article class="tile app amigo">
@@ -193,16 +198,16 @@
     var d = document.documentElement;
     var t = {
       es: { ve:"Resultados, calendario y estadísticas de la LVBP.", "do":"Toda la pelota invernal de LIDOM en tu bolsillo.",
-            amigoName:"Amigo Secreto", amigo:"Organiza tu intercambio de regalos en segundos", theme:"Cambiar tema claro/oscuro", xmas:"¡Felices fiestas!", ny:"¡Feliz año", carnival:"¡Feliz carnaval!", easter:"¡Felices Pascuas!" },
+            amigoName:"Amigo Secreto", amigo:"Organiza tu intercambio de regalos en segundos", theme:"Cambiar tema claro/oscuro", xmas:"¡Felices fiestas!", ny:"¡Feliz año", carnival:"¡Feliz carnaval!", easter:"¡Felices Pascuas!", origin:"Venezolano viviendo en Argentina" },
       en: { ve:"Scores, schedule and stats from Venezuela's LVBP.", "do":"All of Dominican winter baseball (LIDOM) in your pocket.",
-            amigoName:"Secret Santa", amigo:"Organize your gift exchange in seconds", theme:"Toggle light/dark theme", xmas:"Happy holidays!", ny:"Happy New Year", carnival:"Happy Carnival!", easter:"Happy Easter!" }
+            amigoName:"Secret Santa", amigo:"Organize your gift exchange in seconds", theme:"Toggle light/dark theme", xmas:"Happy holidays!", ny:"Happy New Year", carnival:"Happy Carnival!", easter:"Happy Easter!", origin:"Venezuelan living in Argentina" }
     };
     function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
     function applyLang(lang) {
       d.lang = lang;
       document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[lang][el.dataset.i18n]; });
-      document.querySelectorAll("[data-i18n-label]").forEach(function (el) { el.setAttribute("aria-label", t[lang][el.dataset.i18nLabel]); });
+      document.querySelectorAll("[data-i18n-label]").forEach(function (el) { el.setAttribute("aria-label", t[lang][el.dataset.i18nLabel]); if (el.title) el.title = t[lang][el.dataset.i18nLabel]; });
       document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang); });
     }
     function applyTheme(theme) {
